@@ -52,3 +52,17 @@ h1 {
   color: var(--muted);
   font-size: 0.85rem;
 }
+
+.card p {
+  margin: 0.4rem 0 0;
+  font-size: 0.9rem;
+}
+
+.card .source {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+}
+
+.card .source a {
+  color: var(--accent);
+}

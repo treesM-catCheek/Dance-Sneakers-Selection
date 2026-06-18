@@ -52,25 +52,29 @@ src/
 
 ## Shoe data model
 
-Every shoe object should carry the fields the UI sorts and filters on. Keep this
-shape consistent across the catalog and any new data:
+Every catalog entry follows this shape (see `src/data/shoes.js`). Keep it
+consistent across the catalog and any new data:
 
 ```js
 {
-  id: "string",            // stable unique id
+  id: "string",            // stable unique id (kebab-case of the brand)
   brand: "string",
-  model: "string",
-  color: "string",         // primary color (sortable/filterable)
-  design: "string",        // e.g. "open-toe", "closed", "sneaker", "boot"
-  priceUSD: 0,             // number, US dollars
-  rating: 0,               // number 1–5 (supports halves, e.g. 4.5)
-  material: "string",      // e.g. "leather", "suede", "satin", "synthetic"
+  style: "string | null",  // e.g. "Low-Top Canvas" (null if unknown)
   shipping: {
-    eligibleLocations: ["string"], // regions/countries it ships to
-    priceRange: { minUSD: 0, maxUSD: 0 } // shipping cost range in USD
+    worldwide: true,                 // true = ships globally
+    location: "string",              // "Global" or a specific country
+    freeShipping: "string | null"    // free-shipping terms, or null = none
+  },
+  source: {
+    name: "string",        // store/source label, e.g. "Bailaz Official"
+    url: "string | null"   // official link (null until filled in)
   }
 }
 ```
+
+**Optional enrichment fields** (not in the current brand source; add when
+available — these power the original sorting spec): `color`, `design`,
+`priceUSD`, `rating` (1–5), `material`.
 
 ## Core features (keep these working)
 
